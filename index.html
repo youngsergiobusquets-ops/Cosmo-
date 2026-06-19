@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +15,9 @@
         .hero-gradient {
             background: linear-gradient(180deg, #eef4ff 0%, #ffffff 100%);
         }
+        .badge-pending { @apply bg-yellow-50 text-yellow-700 border border-yellow-200; }
+        .badge-approved { @apply bg-green-50 text-green-700 border border-green-200; }
+        .badge-suspended { @apply bg-red-50 text-red-700 border border-red-200; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans antialiased">
@@ -100,9 +102,9 @@
                     <!-- Popular Tags -->
                     <div class="flex items-center justify-center flex-wrap gap-2 text-sm">
                         <span class="text-gray-400 mr-1">Popular:</span>
-                        <button onclick="filterByCategory('Plumbing')" class="bg-white border border-gray-200 px-4 py-1.5 rounded-full text-gray-700 hover:border-blue-500 hover:text-blue-600 transition">Plumber</button>
-                        <button onclick="filterByCategory('Electrical')" class="bg-white border border-gray-200 px-4 py-1.5 rounded-full text-gray-700 hover:border-blue-500 hover:text-blue-600 transition">Electrician</button>
-                        <button onclick="filterByCategory('Painting')" class="bg-white border border-gray-200 px-4 py-1.5 rounded-full text-gray-700 hover:border-blue-500 hover:text-blue-600 transition">Painter</button>
+                        <button onclick="filterByCategory('Plumbing')" class="bg-white border border-gray-200 px-4 py-1.5 rounded-full text-gray-700 hover:border-blue-500 hover:text-blue-600 transition">Plumbing</button>
+                        <button onclick="filterByCategory('Electrical')" class="bg-white border border-gray-200 px-4 py-1.5 rounded-full text-gray-700 hover:border-blue-500 hover:text-blue-600 transition">Electrical</button>
+                        <button onclick="filterByCategory('Painting')" class="bg-white border border-gray-200 px-4 py-1.5 rounded-full text-gray-700 hover:border-blue-500 hover:text-blue-600 transition">Painting</button>
                     </div>
                 </div>
             </section>
@@ -127,19 +129,19 @@
                         <div id="categories" class="pt-6">
                             <h3 class="text-lg font-bold text-gray-900 mb-4">Browse by Specialty</h3>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                                <div onclick="filterByCategory('Plumbing')" class="bg-white border border-gray-100 rounded-2xl p-4 text-center hover:shadow-sm transition cursor-pointer flex flex-col items-center">
+                                <div onclick="filterByCategory('Plumbing')" class="bg-white border border-gray-100 rounded-2xl p-4 text-center hover:shadow-sm transition cursor-pointer flex flex-col items-center justify-center">
                                     <div class="w-12 h-12 bg-blue-500 text-white rounded-xl flex items-center justify-center mb-3 shadow-sm"><i data-lucide="wrench" class="w-5 h-5"></i></div>
                                     <span class="font-semibold text-sm text-gray-800">Plumbing</span>
                                 </div>
-                                <div onclick="filterByCategory('Electrical')" class="bg-white border border-gray-100 rounded-2xl p-4 text-center hover:shadow-sm transition cursor-pointer flex flex-col items-center">
+                                <div onclick="filterByCategory('Electrical')" class="bg-white border border-gray-100 rounded-2xl p-4 text-center hover:shadow-sm transition cursor-pointer flex flex-col items-center justify-center">
                                     <div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center mb-3 shadow-sm"><i data-lucide="zap" class="w-5 h-5"></i></div>
                                     <span class="font-semibold text-sm text-gray-800">Electrical</span>
                                 </div>
-                                <div onclick="filterByCategory('Painting')" class="bg-white border border-gray-100 rounded-2xl p-4 text-center hover:shadow-sm transition cursor-pointer flex flex-col items-center">
+                                <div onclick="filterByCategory('Painting')" class="bg-white border border-gray-100 rounded-2xl p-4 text-center hover:shadow-sm transition cursor-pointer flex flex-col items-center justify-center">
                                     <div class="w-12 h-12 bg-pink-500 text-white rounded-xl flex items-center justify-center mb-3 shadow-sm"><i data-lucide="paint-brush" class="w-5 h-5"></i></div>
                                     <span class="font-semibold text-sm text-gray-800">Painting</span>
                                 </div>
-                                <div onclick="filterByCategory('Building')" class="bg-white border border-gray-100 rounded-2xl p-4 text-center hover:shadow-sm transition cursor-pointer flex flex-col items-center">
+                                <div onclick="filterByCategory('Building')" class="bg-white border border-gray-100 rounded-2xl p-4 text-center hover:shadow-sm transition cursor-pointer flex flex-col items-center justify-center">
                                     <div class="w-12 h-12 bg-orange-500 text-white rounded-xl flex items-center justify-center mb-3 shadow-sm"><i data-lucide="hard-hat" class="w-5 h-5"></i></div>
                                     <span class="font-semibold text-sm text-gray-800">Building</span>
                                 </div>
@@ -162,15 +164,15 @@
                         <!-- Mini Form: Post a Job -->
                         <form id="jobPostForm" onsubmit="submitJob(event)" class="space-y-3 bg-gray-50 p-3 rounded-xl border border-gray-200">
                             <span class="text-xs font-bold text-gray-700 block tracking-wide uppercase">Post a New Help Request</span>
-                            <input type="text" id="jTitle" required placeholder="What do you need? (e.g., Fix burst pipe)" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs bg-white focus:outline-none">
-                            <textarea id="jDesc" required rows="2" placeholder="Describe the problem, location, or urgency..." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs bg-white focus:outline-none"></textarea>
+                            <input type="text" id="jTitle" required placeholder="What do you need? (e.g., Fix burst pipe)" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none">
+                            <textarea id="jDesc" required rows="2" placeholder="Describe the problem, location, or urgency..." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs bg-white focus:ring-2 focus:ring-blue-500/20 focus:outline-none"></textarea>
                             
                             <div>
                                 <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Attachment (Optional Project Photo)</label>
-                                <input type="file" id="jImage" accept="image/*" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                                <input type="file" id="jImage" accept="image/*" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                             </div>
 
-                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg text-xs transition shadow-sm flex items-center justify-center space-x-1">
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg text-xs transition shadow-sm flex items-center justify-center gap-2">
                                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                                 <span>Publish Job Lead</span>
                             </button>
@@ -225,7 +227,7 @@
                         <p class="text-blue-100 text-xs md:text-sm mb-6">
                             Join hundreds of service providers reaching new customers every day. Register for free and start getting enquiries through WhatsApp.
                         </p>
-                        <button onclick="openRegisterModal()" class="bg-white text-blue-600 font-semibold px-6 py-3 rounded-xl shadow-md hover:bg-blue-50 transition inline-flex items-center space-x-2 text-sm">
+                        <button onclick="openRegisterModal()" class="bg-white text-blue-600 font-semibold px-6 py-3 rounded-xl shadow-md hover:bg-blue-50 transition inline-flex items-center space-x-2">
                             <span>Register Now</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
@@ -249,21 +251,93 @@
         </div>
 
         <!-- ADMIN DASHBOARD VIEW -->
-        <div id="admin-dashboard" class="view-section hidden max-w-5xl mx-auto px-4 py-12">
-            <h2 class="text-3xl font-bold mb-2 text-gray-900">Admin Operations</h2>
-            <p class="text-gray-500 mb-6">Platform-wide overview performance logs.</p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div id="admin-dashboard" class="view-section hidden max-w-7xl mx-auto px-4 py-12">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2 text-gray-900">Admin Dashboard</h2>
+                <p class="text-gray-500">Platform-wide management, moderation, and analytics overview.</p>
+            </div>
+
+            <!-- STATS CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <span class="text-gray-400 text-sm font-semibold uppercase">Total Providers</span>
                     <div class="text-3xl font-bold text-gray-900 mt-1" id="adminTotalCount">4</div>
                 </div>
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <span class="text-gray-400 text-sm font-semibold uppercase">WhatsApp Leads Routed</span>
-                    <div class="text-3xl font-bold text-emerald-600 mt-1">1,204</div>
+                    <span class="text-gray-400 text-sm font-semibold uppercase">Pending Approval</span>
+                    <div class="text-3xl font-bold text-yellow-600 mt-1" id="adminPendingCount">0</div>
                 </div>
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <span class="text-gray-400 text-sm font-semibold uppercase">Active Job Leads</span>
                     <div class="text-3xl font-bold text-blue-600 mt-1" id="adminJobCount">2</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <span class="text-gray-400 text-sm font-semibold uppercase">WhatsApp Leads Routed</span>
+                    <div class="text-3xl font-bold text-emerald-600 mt-1">1,204</div>
+                </div>
+            </div>
+
+            <!-- TABS FOR ADMIN FUNCTIONS -->
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex border-b border-gray-200 overflow-x-auto">
+                    <button onclick="switchAdminTab('providers')" class="admin-tab px-6 py-3 font-semibold text-gray-600 hover:text-blue-600 border-b-2 border-transparent active-tab" data-tab="providers">
+                        <i data-lucide="users" class="w-4 h-4 inline mr-2"></i>Manage Providers
+                    </button>
+                    <button onclick="switchAdminTab('reviews')" class="admin-tab px-6 py-3 font-semibold text-gray-600 hover:text-blue-600 border-b-2 border-transparent" data-tab="reviews">
+                        <i data-lucide="star" class="w-4 h-4 inline mr-2"></i>Moderate Reviews
+                    </button>
+                    <button onclick="switchAdminTab('jobs')" class="admin-tab px-6 py-3 font-semibold text-gray-600 hover:text-blue-600 border-b-2 border-transparent" data-tab="jobs">
+                        <i data-lucide="briefcase" class="w-4 h-4 inline mr-2"></i>Moderate Jobs
+                    </button>
+                    <button onclick="switchAdminTab('featured')" class="admin-tab px-6 py-3 font-semibold text-gray-600 hover:text-blue-600 border-b-2 border-transparent" data-tab="featured">
+                        <i data-lucide="crown" class="w-4 h-4 inline mr-2"></i>Featured Providers
+                    </button>
+                </div>
+
+                <!-- PROVIDERS TAB -->
+                <div id="tab-providers" class="admin-tab-content p-6">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-gray-900">Manage Provider Registrations</h3>
+                            <button onclick="showAllProvidersStatus()" class="text-sm text-blue-600 hover:underline">View All Status</button>
+                        </div>
+                        <div id="providersApprovalTable" class="overflow-x-auto">
+                            <!-- Dynamic provider approval list -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REVIEWS TAB -->
+                <div id="tab-reviews" class="admin-tab-content hidden p-6">
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Moderate Provider Reviews</h3>
+                        <div id="reviewsModerationList" class="space-y-3">
+                            <!-- Dynamic reviews moderation list -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JOBS TAB -->
+                <div id="tab-jobs" class="admin-tab-content hidden p-6">
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Moderate Community Job Postings</h3>
+                        <div id="jobsModerationList" class="space-y-3">
+                            <!-- Dynamic jobs moderation list -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEATURED TAB -->
+                <div id="tab-featured" class="admin-tab-content hidden p-6">
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Featured Provider Management</h3>
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg mb-4">
+                            <p class="text-sm text-blue-700">Featured providers appear at the top of search results and category listings.</p>
+                        </div>
+                        <div id="featuredProvidersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Dynamic featured providers list -->
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -280,7 +354,7 @@
                 <!-- Company Logo Upload Input Component -->
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Company Logo / Profile Image</label>
-                    <input type="file" id="pLogo" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border file:border-gray-200 file:text-xs file:font-semibold file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 cursor-pointer">
+                    <input type="file" id="pLogo" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border file:border-gray-200 file:text-xs file:font-semibold file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100">
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Business or Individual Name <span class="text-red-500">*</span></label>
@@ -352,18 +426,24 @@
     <script>
         lucide.createIcons();
 
-        // Providers Local Array Database with Logo Data References
+        // Providers Local Array Database with Status & Featured
         let providersList = [
-            { id: 1, name: "Cosmo Plumbing Pros", category: "Plumbing", phone: "27712345678", email: "info@cosmoplumbing.co.za", desc: "Expert geyser installations, drain unblocking & leak repairs in Cosmo City.", logo: null, verified: true },
-            { id: 2, name: "Lindiwe's Quick Sparks", category: "Electrical", phone: "27823456789", email: "", desc: "DB board repairs, smart meter fixes, and domestic compliance certificates.", logo: null, verified: true },
-            { id: 3, name: "Ext 4 Master Painters", category: "Painting", phone: "27612345670", email: "paint@ext4masters.com", desc: "Flawless wall coatings, damp proofing application, ceiling installations.", logo: null, verified: true },
-            { id: 4, name: "Sizwe General Builders", category: "Building", phone: "27734567891", email: "", desc: "Boundary walls building, house extensions, paving structural concrete work.", logo: null, verified: true }
+            { id: 1, name: "Cosmo Plumbing Pros", category: "Plumbing", phone: "27712345678", email: "info@cosmoplumbing.co.za", desc: "Expert geyser installations, drain unblocking & leak repairs in Cosmo City.", logo: null, status: "approved", featured: true, rating: 4.8, reviews: 24 },
+            { id: 2, name: "Lindiwe's Quick Sparks", category: "Electrical", phone: "27823456789", email: "", desc: "DB board repairs, smart meter fixes, and domestic compliance certificates.", logo: null, status: "approved", featured: false, rating: 4.6, reviews: 18 },
+            { id: 3, name: "Ext 4 Master Painters", category: "Painting", phone: "27612345670", email: "paint@ext4masters.com", desc: "Flawless wall coatings, damp proofing application, ceiling installations.", logo: null, status: "approved", featured: false, rating: 4.5, reviews: 12 },
+            { id: 4, name: "Sizwe General Builders", category: "Building", phone: "27734567891", email: "", desc: "Boundary walls building, house extensions, paving structural concrete work.", logo: null, status: "pending", featured: false, rating: 0, reviews: 0 }
         ];
 
         // Community Jobs Active Database State 
         let jobsList = [
-            { id: 101, title: "Fix Leaking Kitchen Pipe", desc: "Water is pooling underneath the sink counter in Extension 2. Needs emergency replacement.", image: null, timestamp: "2 hours ago" },
-            { id: 102, title: "Install Outdoor Security Light", desc: "Need an electrician to wire an external spotlight over the driveway area.", image: null, timestamp: "5 hours ago" }
+            { id: 101, title: "Fix Leaking Kitchen Pipe", desc: "Water is pooling underneath the sink counter in Extension 2. Needs emergency replacement.", image: null, timestamp: "2 hours ago", status: "active" },
+            { id: 102, title: "Install Outdoor Security Light", desc: "Need an electrician to wire an external spotlight over the driveway area.", image: null, timestamp: "5 hours ago", status: "active" }
+        ];
+
+        // Mock Reviews Database
+        let reviewsList = [
+            { id: 1, provider: "Cosmo Plumbing Pros", reviewer: "John Doe", rating: 5, text: "Excellent service, very professional.", status: "approved" },
+            { id: 2, provider: "Lindiwe's Quick Sparks", reviewer: "Mary Smith", rating: 4, text: "Quick response and quality work.", status: "pending" }
         ];
 
         // Route Single-Page Section Views
@@ -396,15 +476,220 @@
         function openRegisterModal() { document.getElementById('registerModal').classList.remove('hidden'); }
         function closeRegisterModal() { document.getElementById('registerModal').classList.add('hidden'); }
 
+        // Admin Dashboard Tab Switching
+        function switchAdminTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.admin-tab-content').forEach(tab => tab.classList.add('hidden'));
+            // Remove active styling from all tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('border-b-2', 'border-blue-600', 'text-blue-600'));
+            
+            // Show selected tab
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            // Add active styling to clicked tab
+            event.target.closest('.admin-tab').classList.add('border-b-2', 'border-blue-600', 'text-blue-600');
+
+            // Populate tab content
+            if (tabName === 'providers') renderProvidersApprovalList();
+            else if (tabName === 'reviews') renderReviewsModerationList();
+            else if (tabName === 'jobs') renderJobsModerationList();
+            else if (tabName === 'featured') renderFeaturedProvidersGrid();
+        }
+
+        // Admin: Providers Approval List
+        function renderProvidersApprovalList() {
+            const container = document.getElementById('providersApprovalTable');
+            let html = '<table class="w-full text-sm"><thead class="border-b border-gray-200"><tr class="text-left"><th class="pb-2 font-semibold text-gray-600">Provider</th><th class="pb-2 font-semibold text-gray-600">Category</th><th class="pb-2 font-semibold text-gray-600">Status</th><th class="pb-2 font-semibold text-gray-600">Actions</th></tr></thead><tbody>';
+            
+            providersList.forEach(p => {
+                const statusColor = p.status === 'approved' ? 'badge-approved' : 'badge-pending';
+                html += `
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="py-3">${p.name}</td>
+                        <td class="py-3">${p.category}</td>
+                        <td class="py-3"><span class="inline-block ${statusColor} text-xs font-semibold px-3 py-1 rounded-full">${p.status.charAt(0).toUpperCase() + p.status.slice(1)}</span></td>
+                        <td class="py-3 space-x-2">
+                            ${p.status === 'pending' ? `
+                                <button onclick="approveProvider(${p.id})" class="text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded hover:bg-emerald-200 transition">Approve</button>
+                                <button onclick="rejectProvider(${p.id})" class="text-xs bg-red-100 text-red-700 px-3 py-1 rounded hover:bg-red-200 transition">Reject</button>
+                            ` : `
+                                <button onclick="suspendProvider(${p.id})" class="text-xs bg-yellow-100 text-yellow-700 px-3 py-1 rounded hover:bg-yellow-200 transition">Suspend</button>
+                            `}
+                        </td>
+                    </tr>
+                `;
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // Admin: Reviews Moderation List
+        function renderReviewsModerationList() {
+            const container = document.getElementById('reviewsModerationList');
+            if (reviewsList.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-sm">No reviews to moderate.</p>';
+                return;
+            }
+            let html = '';
+            reviewsList.forEach(r => {
+                const statusColor = r.status === 'approved' ? 'badge-approved' : 'badge-pending';
+                html += `
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <p class="font-semibold text-gray-900">${r.provider}</p>
+                                <p class="text-xs text-gray-500">by ${r.reviewer}</p>
+                            </div>
+                            <span class="inline-block ${statusColor} text-xs font-semibold px-3 py-1 rounded-full">${r.status.charAt(0).toUpperCase() + r.status.slice(1)}</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">${r.text}</p>
+                        <div class="flex items-center gap-1 mb-3">
+                            ${Array(r.rating).fill(0).map(() => '<i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>').join('')}
+                        </div>
+                        ${r.status === 'pending' ? `
+                            <div class="flex gap-2">
+                                <button onclick="approveReview(${r.id})" class="text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded hover:bg-emerald-200 transition">Approve</button>
+                                <button onclick="rejectReview(${r.id})" class="text-xs bg-red-100 text-red-700 px-3 py-1 rounded hover:bg-red-200 transition">Reject</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // Admin: Jobs Moderation List
+        function renderJobsModerationList() {
+            const container = document.getElementById('jobsModerationList');
+            let html = '';
+            jobsList.forEach(j => {
+                html += `
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-gray-900">${j.title}</h4>
+                            <span class="bg-green-50 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Active</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">${j.desc}</p>
+                        <div class="flex gap-2">
+                            <button onclick="flagJob(${j.id})" class="text-xs bg-yellow-100 text-yellow-700 px-3 py-1 rounded hover:bg-yellow-200 transition">Flag</button>
+                            <button onclick="removeJob(${j.id})" class="text-xs bg-red-100 text-red-700 px-3 py-1 rounded hover:bg-red-200 transition">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // Admin: Featured Providers Grid
+        function renderFeaturedProvidersGrid() {
+            const container = document.getElementById('featuredProvidersGrid');
+            const nonApprovedProviders = providersList.filter(p => p.status === 'approved');
+            let html = '';
+            nonApprovedProviders.forEach(p => {
+                html += `
+                    <div class="border ${p.featured ? 'border-blue-500 bg-blue-50' : 'border-gray-200'} rounded-lg p-4">
+                        <div class="flex items-start justify-between mb-2">
+                            <h4 class="font-semibold text-gray-900">${p.name}</h4>
+                            ${p.featured ? '<span class="text-yellow-500"><i data-lucide="crown" class="w-5 h-5 inline"></i></span>' : ''}
+                        </div>
+                        <p class="text-xs text-gray-500 mb-3">${p.category}</p>
+                        <button onclick="toggleFeatured(${p.id})" class="w-full text-xs font-semibold py-2 rounded transition ${p.featured ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}">
+                            ${p.featured ? 'Remove from Featured' : 'Add to Featured'}
+                        </button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html || '<p class="text-gray-400">No approved providers available.</p>';
+            lucide.createIcons();
+        }
+
+        // Admin Action Functions
+        function approveProvider(id) {
+            const provider = providersList.find(p => p.id === id);
+            if (provider) {
+                provider.status = 'approved';
+                alert(`${provider.name} has been approved!`);
+                updateAdminStats();
+                renderProvidersApprovalList();
+            }
+        }
+
+        function rejectProvider(id) {
+            providersList = providersList.filter(p => p.id !== id);
+            alert('Provider has been rejected and removed.');
+            updateAdminStats();
+            renderProvidersApprovalList();
+        }
+
+        function suspendProvider(id) {
+            const provider = providersList.find(p => p.id === id);
+            if (provider) {
+                provider.status = 'suspended';
+                alert(`${provider.name} has been suspended.`);
+                updateAdminStats();
+                renderProvidersApprovalList();
+            }
+        }
+
+        function approveReview(id) {
+            const review = reviewsList.find(r => r.id === id);
+            if (review) {
+                review.status = 'approved';
+                alert('Review has been approved!');
+                renderReviewsModerationList();
+            }
+        }
+
+        function rejectReview(id) {
+            reviewsList = reviewsList.filter(r => r.id !== id);
+            alert('Review has been rejected and removed.');
+            renderReviewsModerationList();
+        }
+
+        function flagJob(id) {
+            const job = jobsList.find(j => j.id === id);
+            if (job) {
+                job.flagged = true;
+                alert('Job has been flagged for review.');
+            }
+        }
+
+        function removeJob(id) {
+            jobsList = jobsList.filter(j => j.id !== id);
+            alert('Job has been removed.');
+            updateAdminStats();
+            renderJobsModerationList();
+        }
+
+        function toggleFeatured(id) {
+            const provider = providersList.find(p => p.id === id);
+            if (provider) {
+                provider.featured = !provider.featured;
+                alert(`${provider.name} ${provider.featured ? 'added to' : 'removed from'} featured list.`);
+                renderFeaturedProvidersGrid();
+            }
+        }
+
+        function updateAdminStats() {
+            document.getElementById('adminTotalCount').innerText = providersList.filter(p => p.status === 'approved').length;
+            document.getElementById('adminPendingCount').innerText = providersList.filter(p => p.status === 'pending').length;
+            document.getElementById('adminJobCount').innerText = jobsList.length;
+        }
+
+        function showAllProvidersStatus() {
+            switchAdminTab('providers');
+        }
+
         // Core Rendering Engine for Providers with Image Fallback Placeholder Strategy
         function renderCards(dataset) {
             const container = document.getElementById('listingsGrid');
             container.innerHTML = '';
-            if (dataset.length === 0) {
+            const approvedProviders = dataset.filter(p => p.status === 'approved');
+            if (approvedProviders.length === 0) {
                 container.innerHTML = `<div class="col-span-full py-8 text-center text-gray-400 text-sm">No active verified providers found matching that description.</div>`;
                 return;
             }
-            dataset.forEach(p => {
+            approvedProviders.forEach(p => {
                 // Image uploaded logic vs Fallback Initial Placeholder Logic
                 const avatarMark = p.logo 
                     ? `<img src="${p.logo}" class="w-12 h-12 rounded-xl object-cover border border-gray-100 shadow-sm" alt="Logo">`
@@ -413,6 +698,8 @@
                 const emailLine = p.email 
                     ? `<a href="mailto:${p.email}" class="text-xs text-gray-400 hover:text-blue-600 flex items-center gap-1 mt-1 transition"><i data-lucide="mail" class="w-3 h-3"></i> ${p.email}</a>` 
                     : '';
+
+                const ratingStars = p.rating > 0 ? Array(Math.floor(p.rating)).fill(0).map(() => '<i data-lucide="star" class="w-3 h-3 fill-yellow-400 text-yellow-400 inline"></i>').join('') : '';
 
                 container.innerHTML += `
                     <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
@@ -425,6 +712,7 @@
                                         <span class="bg-blue-50 text-blue-700 text-[10px] font-semibold px-2 py-0.5 rounded border border-blue-100 shrink-0">${p.category}</span>
                                     </div>
                                     ${emailLine}
+                                    ${p.rating > 0 ? `<p class="text-[11px] text-gray-500 mt-1">${ratingStars} (${p.reviews} reviews)</p>` : ''}
                                 </div>
                             </div>
                             <p class="text-sm text-gray-500 leading-relaxed mb-2">${p.desc}</p>
@@ -433,7 +721,7 @@
                             <span class="flex items-center text-[11px] text-emerald-600 font-medium bg-emerald-50 px-2 py-0.5 rounded">
                                 <i data-lucide="shield-check" class="w-3.5 h-3.5 mr-1 text-emerald-600"></i> Verified
                             </span>
-                            <a href="https://wa.me/${p.phone}?text=Hi%20${encodeURIComponent(p.name)},%20I%20found%20your%20listing%20on%20CosmoConnect%20and%20need%20assistance." target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-medium text-xs py-2 px-3.5 rounded-xl flex items-center space-x-1.5 shadow-sm transition">
+                            <a href="https://wa.me/${p.phone}?text=Hi%20${encodeURIComponent(p.name)},%20I%20found%20your%20listing%20on%20CosmoConnect%20and%20need%20assistance." target="_blank" class="flex items-center gap-1 bg-green-50 text-green-700 font-medium text-xs px-3 py-1.5 rounded-lg hover:bg-green-100 transition">
                                 <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
                                 <span>WhatsApp</span>
                             </a>
@@ -442,7 +730,7 @@
                 `;
             });
             lucide.createIcons();
-            document.getElementById('adminTotalCount').innerText = providersList.length;
+            updateAdminStats();
         }
 
         // Core Rendering Engine for Community Job Board Module Feed Stream
@@ -469,7 +757,7 @@
                     </div>
                 `;
             });
-            document.getElementById('adminJobCount').innerText = jobsList.length;
+            updateAdminStats();
             lucide.createIcons();
         }
 
@@ -508,12 +796,12 @@
             if (phone.startsWith('0')) phone = '27' + phone.slice(1);
 
             const appendProvider = (logoUrl = null) => {
-                const newProvider = { id: Date.now(), name, category, phone, email, desc, logo: logoUrl, verified: true };
+                const newProvider = { id: Date.now(), name, category, phone, email, desc, logo: logoUrl, status: 'pending', featured: false, rating: 0, reviews: 0 };
                 providersList.unshift(newProvider);
                 closeRegisterModal();
                 document.getElementById('providerForm').reset();
-                alert(`Success! ${name} is now live in the local database grid.`);
-                filterByCategory(category);
+                alert(`Success! ${name} registration submitted and pending admin approval.`);
+                clearFilter();
             };
 
             if (logoFile) {
@@ -533,7 +821,7 @@
             const imgFile = document.getElementById('jImage').files[0];
 
             const appendJob = (imgUrl = null) => {
-                const newJob = { id: Date.now(), title, desc, image: imgUrl, timestamp: "Just now" };
+                const newJob = { id: Date.now(), title, desc, image: imgUrl, timestamp: "Just now", status: "active" };
                 jobsList.unshift(newJob);
                 document.getElementById('jobPostForm').reset();
                 renderJobsFeed();
@@ -551,8 +839,7 @@
         // Initial Data Bootstrapping Cycles
         clearFilter();
         renderJobsFeed();
+        updateAdminStats();
     </script>
 </body>
 </html>
-
-```
